@@ -231,13 +231,14 @@ let activities = read(KEYS.activities, [
 {id:crypto.randomUUID(),date:iso(today),time:'10:30',name:'Ratecard Endorsement',description:'Ratecard Endorsement',output:'Ratecard siap dikirim',status:'Done',priority:'High',unit:'Bukit Darmo Golf',notes:'',photos:[]},
 {id:crypto.randomUUID(),date:iso(today),time:'14:00',name:'Content Plan Instagram',description:'Buat content plan minggu ini',output:'Draft kalender konten',status:'On Progress',priority:'Medium',unit:'Fairway Nine Mall',notes:'',photos:[]}
 ]);
-activities = activities.map(activity => ({...activity,date:masterDate(activity.date)}));
+activities = activities.map(activity => ({...activity,date:masterDate(activity.date),time:masterTime(activity.time)}));
 let workdayStatuses = read(KEYS.workdays, []);
 let reminders = read(KEYS.reminders, [
 {id:crypto.randomUUID(),title:'Publish Manual WhatsApp',date:iso(today),time:'15:00',priority:'High',done:false,notes:''},
 {id:crypto.randomUUID(),title:'Edit Video Reels',date:iso(today),time:'18:00',priority:'Medium',done:false,notes:''},
 {id:crypto.randomUUID(),title:'Cek Ads Performance',date:iso(new Date(+today+86400000)),time:'10:00',priority:'Low',done:false,notes:''}
 ]);
+reminders = reminders.map(reminder => ({...reminder,date:masterDate(reminder.date),time:masterTime(reminder.time)}));
 let notes = read(KEYS.notes,{win:'',challenge:'',focus:''});
 let units = read(KEYS.units,defaultUnits);
 let profile = read(KEYS.profile,{name:'Fiqi Naufaldy', role:'Digital Marketing Executive', department:'Digital Marketing', company:'', photo:''});
@@ -283,7 +284,8 @@ function masterRowsFromSheet(wb,name){const ws=wb.Sheets[name];if(!ws)return[];i
 function masterJson(value,fallback={}){if(value&&typeof value==='object')return value;if(typeof value==='string'&&value.trim()){try{return JSON.parse(value);}catch{}}return fallback;}
 function jakartaDate(value){const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(value).map(part=>[part.type,part.value]));return `${parts.year}-${parts.month}-${parts.day}`;}
 function masterDate(value){if(value instanceof Date&&!Number.isNaN(+value))return jakartaDate(value);if(typeof value==='number'&&value>20000)return iso(new Date(Date.UTC(1899,11,30)+value*86400000));const text=String(value||'').trim();if(/^\d{4}-\d{2}-\d{2}$/.test(text))return text;if(/^\d{4}-\d{2}-\d{2}T/.test(text)){const date=new Date(text);if(!Number.isNaN(+date))return jakartaDate(date);}return text;}
-function masterTime(value){if(typeof value==='number'&&Number.isFinite(value)){const minutes=Math.round((value-Math.floor(value))*1440)%1440;return String(Math.floor(minutes/60)).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0');}const text=String(value||'').trim(),match=text.match(/^(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM)?$/i);if(!match)return text;let hour=Number(match[1]);if(match[3])hour=(hour%12)+(match[3].toUpperCase()==='PM'?12:0);return String(hour).padStart(2,'0')+':'+match[2];}
+function jakartaTime(value){const parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(value).map(part=>[part.type,part.value]));return `${parts.hour}:${parts.minute}`;}
+function masterTime(value){if(value instanceof Date&&!Number.isNaN(+value))return jakartaTime(value);if(typeof value==='number'&&Number.isFinite(value)){const minutes=Math.round((value-Math.floor(value))*1440)%1440;return String(Math.floor(minutes/60)).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0');}const text=String(value||'').trim();if(/^\d{4}-\d{2}-\d{2}T/.test(text)){const date=new Date(text);if(!Number.isNaN(+date))return jakartaTime(date);}const match=text.match(/^(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM)?$/i);if(!match)return text;let hour=Number(match[1]);if(match[3])hour=(hour%12)+(match[3].toUpperCase()==='PM'?12:0);return String(hour).padStart(2,'0')+':'+match[2];}
 function parseMasterWorkbook(wb){
  const required=Object.values(MASTER_SHEETS);for(const name of required)if(!wb.Sheets[name])throw new Error(`Sheet "${name}" belum ada di workbook.`);
  const local=masterStoredData(), localActivities=new Map((local.activities||[]).map(a=>[a.id,a.photos||[]])), localProfilePhoto=local.profile?.photo||'', localLogo=new Map(Object.entries(local.unitBranding||{}).map(([u,v])=>[u,v?.logo||''])), localIcons=new Map((local.importantData||[]).map(x=>[x.id,x.iconData||'']));
