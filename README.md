@@ -24,7 +24,7 @@
 
 ## Google Sheets utama dan backup lokal
 - Google Sheets menjadi sumber data utama untuk aktivitas, reminder, leave tracker, status hari kerja, important links, unit bisnis, profil, dan warna kalender.
-- Di Settings, simpan OAuth Client ID, klik **Otorisasi Google**, lalu hubungkan spreadsheet yang sudah ada atau buat spreadsheet baru. Tab dan header yang dibutuhkan aplikasi akan disiapkan otomatis.
+- Setup pertama kali: masukkan OAuth Client ID satu kali di Pengaturan Lanjutan, lalu klik **Hubungkan Akun Google**. Jika belum ada spreadsheet yang tersambung, aplikasi otomatis membuat `Daily Reports Master`, mengisi tab dan header dari template, lalu menyalin data lokal setelah konfirmasi. Jika ingin memakai spreadsheet yang sudah ada, tempel link-nya di Pengaturan Lanjutan sebelum menghubungkan akun.
 - Website memuat data Google Sheets saat dibuka. Perubahan aplikasi tersimpan lokal terlebih dahulu; gunakan **Cek Perubahan dari Spreadsheet** lalu **Sync ke Spreadsheet** untuk mengirimnya. Jika sheet berubah sejak terakhir dicek, sync berhenti agar perubahan tidak tertimpa. Sesi otorisasi hanya disimpan di tab browser.
 - **localStorage** menyimpan backup di browser/perangkat yang sama. **Export JSON** menyertakan foto dokumentasi, foto profil, dan logo. Media gambar tidak disimpan di sel Google Sheets.
 - Untuk setup OAuth, aktifkan Google Sheets API di Google Cloud Console. Buat OAuth Client ID bertipe **Web application**, daftarkan origin GitHub Pages dan origin localhost yang digunakan, lalu tambahkan akunmu sebagai test user jika consent screen masih dalam mode Testing. Jangan taruh client secret di frontend. Client ID web bersifat publik.
