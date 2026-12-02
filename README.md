@@ -20,7 +20,16 @@
 1. Ekstrak folder project.
 2. Buka folder menggunakan Visual Studio Code.
 3. Jalankan `index.html` dengan Live Server.
-4. Data prototype saat ini masih memakai `localStorage` browser. Data tidak disimpan sebagai file di folder project.
+4. Data awal tersimpan di browser. Hubungkan Google Sheets dari **Settings → Data Management** untuk menjadikannya sumber data utama.
+
+## Google Sheets utama dan backup lokal
+- Google Sheets menjadi sumber data utama untuk aktivitas, reminder, leave tracker, status hari kerja, important links, unit bisnis, profil, dan warna kalender.
+- Di Settings, simpan OAuth Client ID, klik **Otorisasi Google**, lalu hubungkan spreadsheet yang sudah ada atau buat spreadsheet baru. Tab dan header yang dibutuhkan aplikasi akan disiapkan otomatis.
+- Website memuat data Google Sheets saat dibuka dan menyimpan perubahan ke Sheets. Jika token sesi habis, otorisasi ulang di Settings. Sesi otorisasi hanya disimpan di tab browser.
+- **localStorage** menyimpan backup di browser/perangkat yang sama. **Export JSON** menyertakan foto dokumentasi, foto profil, dan logo. Media gambar tidak disimpan di sel Google Sheets.
+- Untuk setup OAuth, aktifkan Google Sheets API di Google Cloud Console. Buat OAuth Client ID bertipe **Web application**, daftarkan origin GitHub Pages dan origin localhost yang digunakan, lalu tambahkan akunmu sebagai test user jika consent screen masih dalam mode Testing. Jangan taruh client secret di frontend. Client ID web bersifat publik.
+- Setelah mengedit data langsung di Google Sheets, muat ulang website sebelum melanjutkan. Jika browser kehilangan koneksi, gunakan **Kirim Backup Lokal** untuk mengirim data lokal ke Sheets setelah memeriksanya.
+- Google Sheets tersimpan di akun Google, terpisah dari repository GitHub. Template Excel di `templates/daily-reports-master.xlsx` adalah skema kosong untuk penggunaan Excel lokal/manual.
 
 ## Import data dengan template
 1. Buka menu **Daily Report**.
@@ -35,7 +44,7 @@
 ## Pengaturan profil dan logo
 - Menu Settings dapat menyimpan nama, foto profil, jabatan, departemen, dan perusahaan utama.
 - Setiap business unit dapat memiliki logo yang tampil di daftar unit dan tag aktivitas.
-- Foto profil dan logo disimpan sebagai data lokal browser, sehingga belum tersinkron antarperangkat. Backup JSON kini menyertakan profil dan logo.
+- Foto profil, logo, dan dokumentasi disimpan sebagai data lokal browser, sehingga belum tersinkron ke Google Sheets. Backup JSON menyertakan media tersebut.
 
 ## GitHub
 - Buat repository bernama `dailyflow`, lalu commit/push file project.
@@ -51,7 +60,7 @@
 5. Salin `config.example.js` menjadi `config.js`, lalu isi Project URL dan anon/publishable key.
 6. Muat Supabase JS SDK dan implementasikan login, CRUD, sinkronisasi, serta upload/download foto di `app.js` sebelum menganggap cloud aktif.
 
-**Penting:** versi ini menyiapkan skema dan konfigurasi awal, tetapi integrasi Supabase end-to-end belum aktif. UI masih membaca/menulis `localStorage`. Jangan masukkan data sensitif sampai login, RLS, Storage policies, dan sinkronisasi selesai diuji.
+**Penting:** integrasi Supabase belum aktif. Sinkronisasi online aplikasi menggunakan Google Sheets setelah OAuth dikonfigurasi. Foto tetap berada di penyimpanan lokal/backup JSON.
 
 
 ## Penyimpanan logo otomatis ke assets/logo
