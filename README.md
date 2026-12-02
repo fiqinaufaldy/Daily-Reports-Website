@@ -20,15 +20,15 @@
 1. Ekstrak folder project.
 2. Buka folder menggunakan Visual Studio Code.
 3. Jalankan `index.html` dengan Live Server.
-4. Data awal tersimpan di browser. Hubungkan Google Sheets dari **Settings → Data Management** untuk menjadikannya sumber data utama.
+4. Data awal tersimpan di browser. Buka **Settings → Sinkronisasi Google Sheets → Pengaturan sambungan Google Sheets** untuk mengotorisasi akun dan menghubungkan spreadsheet.
 
 ## Google Sheets utama dan backup lokal
 - Google Sheets menjadi sumber data utama untuk aktivitas, reminder, leave tracker, status hari kerja, important links, unit bisnis, profil, dan warna kalender.
 - Di Settings, simpan OAuth Client ID, klik **Otorisasi Google**, lalu hubungkan spreadsheet yang sudah ada atau buat spreadsheet baru. Tab dan header yang dibutuhkan aplikasi akan disiapkan otomatis.
-- Website memuat data Google Sheets saat dibuka dan menyimpan perubahan ke Sheets. Jika token sesi habis, otorisasi ulang di Settings. Sesi otorisasi hanya disimpan di tab browser.
+- Website memuat data Google Sheets saat dibuka. Perubahan aplikasi tersimpan lokal terlebih dahulu; gunakan **Cek Perubahan dari Spreadsheet** lalu **Sync ke Spreadsheet** untuk mengirimnya. Jika sheet berubah sejak terakhir dicek, sync berhenti agar perubahan tidak tertimpa. Sesi otorisasi hanya disimpan di tab browser.
 - **localStorage** menyimpan backup di browser/perangkat yang sama. **Export JSON** menyertakan foto dokumentasi, foto profil, dan logo. Media gambar tidak disimpan di sel Google Sheets.
 - Untuk setup OAuth, aktifkan Google Sheets API di Google Cloud Console. Buat OAuth Client ID bertipe **Web application**, daftarkan origin GitHub Pages dan origin localhost yang digunakan, lalu tambahkan akunmu sebagai test user jika consent screen masih dalam mode Testing. Jangan taruh client secret di frontend. Client ID web bersifat publik.
-- Setelah mengedit data langsung di Google Sheets, muat ulang website sebelum melanjutkan. Jika browser kehilangan koneksi, gunakan **Kirim Backup Lokal** untuk mengirim data lokal ke Sheets setelah memeriksanya.
+- Setelah mengedit data langsung di Google Sheets, klik **Cek Perubahan dari Spreadsheet** lalu pilih **Ambil perubahan dari Spreadsheet** untuk memuatnya ke aplikasi. Jika browser kehilangan koneksi, data lokal tetap tersimpan; otorisasi ulang lalu cek dan sync kembali.
 - Google Sheets tersimpan di akun Google, terpisah dari repository GitHub. Template Excel di `templates/daily-reports-master.xlsx` adalah skema kosong untuk penggunaan Excel lokal/manual.
 
 ## Import data dengan template
