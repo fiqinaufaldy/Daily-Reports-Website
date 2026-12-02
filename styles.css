@@ -606,20 +606,23 @@ body[data-theme="light"] .unit-branding-card{--ink:#14231a;--muted:#33473a}
 body[data-theme="light"] .greeting h1{color:#f2fff5}
 body[data-theme="light"] .greeting h1::first-letter{color:#f2fff5!important}
 
-/* Approved greeting concept C: full-bleed glass banner with a date pill */
-.topbar{align-items:center;gap:22px}
-.greeting{position:relative;isolation:isolate;flex:1 1 420px;min-width:0;overflow:hidden;padding:18px 22px 17px;border:1px solid rgba(157,230,199,.34);border-radius:21px;background:linear-gradient(112deg,rgba(8,35,37,.84),rgba(13,45,43,.7) 62%,rgba(18,38,35,.76));box-shadow:0 14px 36px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.14);backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);color:#f4fff8;text-shadow:0 2px 12px rgba(0,0,0,.42)}
-.greeting:before{content:"";position:absolute;z-index:0;top:0;left:20px;right:20px;bottom:auto;width:auto;height:2px;border-radius:0 0 8px 8px;background:linear-gradient(90deg,#78f0bd,rgba(120,240,189,.22) 72%,transparent);box-shadow:0 0 16px rgba(110,239,184,.38)}
+/* Greeting banner follows concept C: oversized title, divider, and live time pill */
+.topbar{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"actions" "greeting";gap:12px;margin-bottom:30px}
+.top-actions{grid-area:actions;justify-self:end}
+.greeting{grid-area:greeting;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;width:100%;min-width:0;min-height:220px;overflow:hidden;padding:34px clamp(26px,5.3vw,66px);border:1px solid rgba(149,231,203,.58);border-radius:34px;background:linear-gradient(108deg,rgba(7,48,80,.94),rgba(4,39,48,.92) 48%,rgba(3,43,31,.94));box-shadow:0 18px 48px rgba(0,0,0,.24),0 0 30px rgba(54,218,158,.14),inset 0 1px rgba(255,255,255,.18);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);color:#f4fff8;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.greeting:before{content:"";position:absolute;z-index:0;top:0;left:30px;right:30px;bottom:auto;width:auto;height:4px;border-radius:50%;background:linear-gradient(90deg,rgba(107,255,202,.2),#72f5c4 10%,#a0ffda 50%,#72f5c4 90%,rgba(107,255,202,.2));box-shadow:0 0 9px #70f1bd,0 0 23px rgba(91,243,188,.7)}
 .greeting:after{content:none}
-.greeting h1{margin:0;color:#f5fff9;font-size:clamp(22px,2vw,30px);line-height:1.2;font-weight:800;letter-spacing:-.05em;text-shadow:0 2px 14px rgba(0,0,0,.42)}
+.greeting h1{margin:0;color:#f7fff9;font-size:clamp(34px,5.7vw,76px);line-height:1.08;font-weight:800;letter-spacing:-.055em;text-shadow:0 3px 17px rgba(0,0,0,.42)}
 .greeting h1::first-letter{color:inherit}
 .greeting h1,.greeting-meta{position:relative;z-index:1}
-.greeting-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px}
-.greeting-kicker{color:#8cf0bd;font-size:9px;font-weight:800;line-height:1.2;letter-spacing:.19em;text-shadow:0 1px 8px rgba(0,0,0,.3)}
-.greeting p{display:inline-flex;align-items:center;gap:9px;margin:0;padding:7px 13px;border:1px solid rgba(140,240,189,.34);border-radius:999px;background:rgba(87,184,139,.17);color:#effff5;font-size:11px;line-height:1.3;font-variant-numeric:tabular-nums;letter-spacing:.01em;box-shadow:inset 0 1px rgba(255,255,255,.08)}
-.greeting p:before{content:"";width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#76efb2;box-shadow:0 0 0 4px rgba(118,239,178,.13),0 0 12px rgba(118,239,178,.52)}
-body[data-theme="light"] .greeting{color:#f4fff8;background:linear-gradient(112deg,rgba(8,35,37,.84),rgba(13,45,43,.7) 62%,rgba(18,38,35,.76));border-color:rgba(157,230,199,.4);box-shadow:0 14px 36px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.16);text-shadow:0 2px 12px rgba(0,0,0,.42)}
+.greeting-meta{display:flex;align-items:center;gap:clamp(14px,3vw,38px);flex-wrap:wrap;margin-top:18px}
+.greeting-kicker{color:#81f2bf;font-size:clamp(12px,1.8vw,23px);font-weight:800;line-height:1.2;letter-spacing:.19em;text-shadow:0 1px 8px rgba(0,0,0,.3)}
+.greeting-divider{width:2px;height:42px;flex:0 0 2px;background:rgba(155,238,207,.78);box-shadow:0 0 10px rgba(114,245,196,.25)}
+.greeting p{display:inline-flex;align-items:center;gap:14px;margin:0;padding:11px 23px;border:1px solid rgba(124,239,194,.76);border-radius:999px;background:linear-gradient(110deg,rgba(63,178,139,.34),rgba(23,117,91,.35));color:#f4fff8;font-size:clamp(14px,2vw,26px);line-height:1.25;font-variant-numeric:tabular-nums;letter-spacing:.005em;white-space:nowrap;box-shadow:0 0 18px rgba(74,221,166,.18),inset 0 1px rgba(255,255,255,.2)}
+.greeting p:before{content:"";width:16px;height:16px;flex:0 0 16px;border-radius:50%;background:#79f2b9;box-shadow:0 0 0 5px rgba(118,239,178,.12),0 0 16px rgba(118,239,178,.65)}
+body[data-theme="light"] .greeting{color:#f4fff8;background:linear-gradient(108deg,rgba(7,48,80,.94),rgba(4,39,48,.92) 48%,rgba(3,43,31,.94));border-color:rgba(149,231,203,.58);box-shadow:0 18px 48px rgba(0,0,0,.26),0 0 30px rgba(54,218,158,.14),inset 0 1px rgba(255,255,255,.18);text-shadow:0 2px 12px rgba(0,0,0,.4)}
 body[data-theme="light"] .greeting h1,body[data-theme="light"] .greeting p{color:#f4fff8}
 body[data-theme="light"] .greeting h1::first-letter{color:#f4fff8!important}
 body[data-theme="light"] .greeting:after{content:none}
-@media(max-width:760px){.topbar{flex-wrap:wrap}.greeting{flex:1 1 100%;padding:15px 16px 14px;border-radius:18px}.greeting-meta{gap:8px 12px;margin-top:8px}.greeting p{font-size:10px;padding:6px 10px}.greeting-kicker{font-size:8px}}
+@media(max-width:760px){.topbar{gap:10px;margin-bottom:20px}.greeting{min-height:0;padding:22px 20px;border-radius:22px}.greeting h1{font-size:clamp(26px,7vw,42px)}.greeting-meta{gap:10px 14px;margin-top:14px}.greeting-kicker{font-size:clamp(10px,2.8vw,14px)}.greeting-divider{height:30px}.greeting p{font-size:clamp(12px,3.2vw,16px);padding:8px 12px;gap:9px}.greeting p:before{width:10px;height:10px;flex-basis:10px}}
+@media(max-width:480px){.greeting-divider{display:none}.greeting-meta{align-items:flex-start;flex-direction:column}.greeting p{white-space:normal}}
