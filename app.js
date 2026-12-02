@@ -426,6 +426,13 @@ function injectLeaveStyles(){if(document.getElementById('leave-tracker-style'))r
 .leave-year-split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .leave-arrow-down{transition:transform .18s ease}
 .leave-activity.is-open .leave-arrow-down{transform:rotate(180deg)}
+.leave-hero{background:linear-gradient(112deg,rgba(27,44,35,.31),rgba(23,37,30,.25) 64%,rgba(61,94,67,.21) 150%);border-color:rgba(187,232,199,.2);box-shadow:var(--shadow);backdrop-filter:blur(20px) saturate(135%);-webkit-backdrop-filter:blur(20px) saturate(135%)}
+.leave-card,.leave-panel{background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025)),var(--surface);border-color:var(--line);box-shadow:var(--shadow);backdrop-filter:blur(20px) saturate(135%);-webkit-backdrop-filter:blur(20px) saturate(135%)}
+.leave-overview .leave-panel:hover{background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.045)),var(--surface);border-color:rgba(157,224,178,.28);box-shadow:0 22px 54px rgba(0,0,0,.3)}
+.expiry-item,.leave-table-wrap{background:rgba(255,255,255,.035);border-color:rgba(220,242,228,.09);backdrop-filter:blur(14px) saturate(125%);-webkit-backdrop-filter:blur(14px) saturate(125%)}
+[data-theme="light"] .leave-hero{background:linear-gradient(112deg,rgba(244,250,245,.52),rgba(238,247,239,.42) 64%,rgba(218,236,220,.36) 150%)}
+[data-theme="light"] .leave-card,[data-theme="light"] .leave-panel{background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,255,255,.37)),var(--surface)}
+[data-theme="light"] .expiry-item,[data-theme="light"] .leave-table-wrap{background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(255,255,255,.3)),var(--surface);border-color:var(--line)}
 `;document.head.appendChild(st);}
 function renderLeaveTracker(){
   document.title = 'Daily Reports — Leave Tracker';
