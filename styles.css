@@ -606,23 +606,24 @@ body[data-theme="light"] .unit-branding-card{--ink:#14231a;--muted:#33473a}
 body[data-theme="light"] .greeting h1{color:#f2fff5}
 body[data-theme="light"] .greeting h1::first-letter{color:#f2fff5!important}
 
-/* Greeting banner follows concept C: oversized title, divider, and live time pill */
-.topbar{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"actions" "greeting";gap:12px;margin-bottom:30px}
-.top-actions{grid-area:actions;justify-self:end}
-.greeting{grid-area:greeting;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;width:100%;min-width:0;min-height:142px;overflow:hidden;padding:20px clamp(24px,3vw,42px);border:1px solid rgba(149,231,203,.58);border-radius:27px;background:linear-gradient(108deg,rgba(7,48,80,.94),rgba(4,39,48,.92) 48%,rgba(3,43,31,.94));box-shadow:0 14px 34px rgba(0,0,0,.22),0 0 22px rgba(54,218,158,.12),inset 0 1px rgba(255,255,255,.18);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);color:#f4fff8;text-shadow:0 2px 12px rgba(0,0,0,.4)}
-.greeting:before{content:"";position:absolute;z-index:0;top:0;left:26px;right:26px;bottom:auto;width:auto;height:3px;border-radius:50%;background:linear-gradient(90deg,rgba(107,255,202,.2),#72f5c4 10%,#a0ffda 50%,#72f5c4 90%,rgba(107,255,202,.2));box-shadow:0 0 8px #70f1bd,0 0 18px rgba(91,243,188,.62)}
+/* Compact greeting banner shares a row with search and theme controls */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px}
+.top-actions{flex:0 0 auto}
+.greeting{position:relative;isolation:isolate;display:flex;flex:1 1 auto;flex-direction:column;justify-content:center;width:auto;min-width:0;min-height:76px;overflow:hidden;padding:10px 17px;border:1px solid rgba(149,231,203,.58);border-radius:18px;background:linear-gradient(108deg,rgba(7,48,80,.94),rgba(4,39,48,.92) 48%,rgba(3,43,31,.94));box-shadow:0 10px 24px rgba(0,0,0,.2),0 0 16px rgba(54,218,158,.1),inset 0 1px rgba(255,255,255,.18);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);color:#f4fff8;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.greeting:before{content:"";position:absolute;z-index:0;top:0;left:18px;right:18px;bottom:auto;width:auto;height:2px;border-radius:50%;background:linear-gradient(90deg,rgba(107,255,202,.2),#72f5c4 10%,#a0ffda 50%,#72f5c4 90%,rgba(107,255,202,.2));box-shadow:0 0 6px #70f1bd,0 0 13px rgba(91,243,188,.56)}
 .greeting:after{content:none}
-.greeting h1{margin:0;color:#f7fff9;font-size:clamp(30px,3.1vw,46px);line-height:1.1;font-weight:800;letter-spacing:-.05em;text-shadow:0 3px 15px rgba(0,0,0,.42)}
+.greeting h1{margin:0;color:#f7fff9;font-size:clamp(20px,1.55vw,27px);line-height:1.1;font-weight:800;letter-spacing:-.05em;text-shadow:0 3px 12px rgba(0,0,0,.42)}
 .greeting h1::first-letter{color:inherit}
 .greeting h1,.greeting-meta{position:relative;z-index:1}
-.greeting-meta{display:flex;align-items:center;gap:clamp(12px,2vw,26px);flex-wrap:wrap;margin-top:10px}
-.greeting-kicker{color:#81f2bf;font-size:clamp(11px,1.15vw,15px);font-weight:800;line-height:1.2;letter-spacing:.19em;text-shadow:0 1px 8px rgba(0,0,0,.3)}
-.greeting-divider{width:2px;height:30px;flex:0 0 2px;background:rgba(155,238,207,.78);box-shadow:0 0 9px rgba(114,245,196,.25)}
-.greeting p{display:inline-flex;align-items:center;gap:9px;margin:0;padding:7px 14px;border:1px solid rgba(124,239,194,.76);border-radius:999px;background:linear-gradient(110deg,rgba(63,178,139,.34),rgba(23,117,91,.35));color:#f4fff8;font-size:clamp(12px,1.1vw,15px);line-height:1.25;font-variant-numeric:tabular-nums;letter-spacing:.005em;white-space:nowrap;box-shadow:0 0 14px rgba(74,221,166,.16),inset 0 1px rgba(255,255,255,.2)}
-.greeting p:before{content:"";width:10px;height:10px;flex:0 0 10px;border-radius:50%;background:#79f2b9;box-shadow:0 0 0 3px rgba(118,239,178,.12),0 0 12px rgba(118,239,178,.65)}
+.greeting-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:5px}
+.greeting-kicker{color:#81f2bf;font-size:9px;font-weight:800;line-height:1.2;letter-spacing:.17em;text-shadow:0 1px 8px rgba(0,0,0,.3)}
+.greeting-divider{width:1px;height:19px;flex:0 0 1px;background:rgba(155,238,207,.78);box-shadow:0 0 8px rgba(114,245,196,.25)}
+.greeting p{display:inline-flex;align-items:center;gap:7px;margin:0;padding:4px 10px;border:1px solid rgba(124,239,194,.76);border-radius:999px;background:linear-gradient(110deg,rgba(63,178,139,.34),rgba(23,117,91,.35));color:#f4fff8;font-size:10px;line-height:1.25;font-variant-numeric:tabular-nums;letter-spacing:.005em;white-space:nowrap;box-shadow:0 0 11px rgba(74,221,166,.14),inset 0 1px rgba(255,255,255,.2)}
+.greeting p:before{content:"";width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#79f2b9;box-shadow:0 0 0 2px rgba(118,239,178,.12),0 0 9px rgba(118,239,178,.65)}
 body[data-theme="light"] .greeting{color:#f4fff8;background:linear-gradient(108deg,rgba(7,48,80,.94),rgba(4,39,48,.92) 48%,rgba(3,43,31,.94));border-color:rgba(149,231,203,.58);box-shadow:0 18px 48px rgba(0,0,0,.26),0 0 30px rgba(54,218,158,.14),inset 0 1px rgba(255,255,255,.18);text-shadow:0 2px 12px rgba(0,0,0,.4)}
 body[data-theme="light"] .greeting h1,body[data-theme="light"] .greeting p{color:#f4fff8}
 body[data-theme="light"] .greeting h1::first-letter{color:#f4fff8!important}
 body[data-theme="light"] .greeting:after{content:none}
-@media(max-width:760px){.topbar{gap:10px;margin-bottom:20px}.greeting{min-height:116px;padding:17px 18px;border-radius:22px}.greeting h1{font-size:clamp(24px,5.2vw,34px)}.greeting-meta{gap:8px 12px;margin-top:8px}.greeting-kicker{font-size:clamp(9px,2.2vw,12px)}.greeting-divider{height:24px}.greeting p{font-size:clamp(11px,2.5vw,13px);padding:6px 10px;gap:8px}.greeting p:before{width:8px;height:8px;flex-basis:8px}}
+@media(max-width:1000px){.topbar{flex-wrap:wrap}.greeting{flex:1 1 100%;order:1}.top-actions{order:2;margin-left:auto}}
+@media(max-width:760px){.topbar{gap:10px;margin-bottom:20px}.greeting{min-height:70px;padding:9px 12px;border-radius:16px}.greeting h1{font-size:clamp(18px,4.6vw,23px)}.greeting-meta{gap:7px 9px;margin-top:4px}.greeting-kicker{font-size:8px}.greeting-divider{height:16px}.greeting p{font-size:9px;padding:3px 8px;gap:6px}.greeting p:before{width:6px;height:6px;flex-basis:6px}}
 @media(max-width:480px){.greeting-divider{display:none}.greeting-meta{align-items:flex-start;flex-direction:column}.greeting p{white-space:normal}}
